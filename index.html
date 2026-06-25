@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoFuturo</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="acessibilidade">
+    <button onclick="alternarContraste()">
+        ♿ Alto Contraste
+    </button>
+</div>
+
+<header>
+    <h1>🌱 EcoFuturo</h1>
+    <p>Pequenas ações geram grandes mudanças para o planeta.</p>
+</header>
+
+<nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#acoes">Ações</a>
+    <a href="#interativo">Interatividade</a>
+</nav>
+
+<section id="sobre">
+    <h2>🌍 O que é Sustentabilidade?</h2>
+    <p>
+        Sustentabilidade é utilizar recursos de forma consciente para
+        preservar o meio ambiente para as futuras gerações.
+    </p>
+</section>
+
+<section id="acoes">
+    <h2>♻️ Ações Sustentáveis</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>💧 Economize Água</h3>
+            <p>Evite desperdícios e reutilize água sempre que possível.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔋 Economize Energia</h3>
+            <p>Desligue aparelhos que não estão sendo utilizados.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌳 Plante Árvores</h3>
+            <p>As árvores ajudam a reduzir a poluição e melhorar o clima.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="interativo" class="interativo">
+
+    <h2>🎯 Receba uma Dica Sustentável</h2>
+
+    <button onclick="mostrarDica()">
+        Gerar Dica
+    </button>
+
+    <p id="dica"></p>
+
+</section>
+
+<footer>
+    <p>🌱 EcoFuturo - Projeto de Sustentabilidade</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

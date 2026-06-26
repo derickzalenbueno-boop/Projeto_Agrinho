@@ -1,76 +1,93 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoFuturo</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoFuture</title>
 
-    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="acessibilidade">
-    <button onclick="alternarContraste()">
-        ♿ Alto Contraste
-    </button>
-</div>
-
 <header>
-    <h1>🌱 EcoFuturo</h1>
-    <p>Pequenas ações geram grandes mudanças para o planeta.</p>
-</header>
+
+<h1>🌱 EcoFuture</h1>
 
 <nav>
-    <a href="#sobre">Sobre</a>
-    <a href="#acoes">Ações</a>
-    <a href="#interativo">Interatividade</a>
+<a href="#sobre">Sobre</a>
+<a href="#desafios">Desafios</a>
+<a href="#dicas">Dicas</a>
 </nav>
 
+<button id="modo">🌙 Modo Escuro</button>
+
+</header>
+
+<section class="hero">
+
+<h2>Pequenas ações. Grandes mudanças.</h2>
+
+<p>
+A sustentabilidade começa com escolhas simples.
+Cada atitude ajuda o planeta.
+</p>
+
+<button onclick="plantar()">🌳 Plantar uma Árvore Virtual</button>
+
+<h3 id="contador">Árvores Plantadas: 0</h3>
+
+</section>
+
 <section id="sobre">
-    <h2>🌍 O que é Sustentabilidade?</h2>
-    <p>
-        Sustentabilidade é utilizar recursos de forma consciente para
-        preservar o meio ambiente para as futuras gerações.
-    </p>
+
+<h2>♻️ Sustentabilidade</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>💧 Água</h3>
+<p>Economize água fechando a torneira durante a escovação.</p>
+</div>
+
+<div class="card">
+<h3>⚡ Energia</h3>
+<p>Desligue aparelhos quando não estiver usando.</p>
+</div>
+
+<div class="card">
+<h3>🌎 Natureza</h3>
+<p>Recicle e reduza o consumo de plástico.</p>
+</div>
+
+</div>
+
 </section>
 
-<section id="acoes">
-    <h2>♻️ Ações Sustentáveis</h2>
+<section id="desafios">
 
-    <div class="cards">
+<h2>🎯 Desafio do Dia</h2>
 
-        <div class="card">
-            <h3>💧 Economize Água</h3>
-            <p>Evite desperdícios e reutilize água sempre que possível.</p>
-        </div>
+<p id="desafio"></p>
 
-        <div class="card">
-            <h3>🔋 Economize Energia</h3>
-            <p>Desligue aparelhos que não estão sendo utilizados.</p>
-        </div>
+<button onclick="novoDesafio()">Novo Desafio</button>
 
-        <div class="card">
-            <h3>🌳 Plante Árvores</h3>
-            <p>As árvores ajudam a reduzir a poluição e melhorar o clima.</p>
-        </div>
-
-    </div>
 </section>
 
-<section id="interativo" class="interativo">
+<section id="dicas">
 
-    <h2>🎯 Receba uma Dica Sustentável</h2>
+<h2>🌿 Dica Sustentável</h2>
 
-    <button onclick="mostrarDica()">
-        Gerar Dica
-    </button>
+<button onclick="novaDica()">Mostrar Dica</button>
 
-    <p id="dica"></p>
+<p id="dica"></p>
 
 </section>
 
 <footer>
-    <p>🌱 EcoFuturo - Projeto de Sustentabilidade</p>
+
+<p>EcoFuture © 2026</p>
+
 </footer>
 
 <script src="script.js"></script>

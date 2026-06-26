@@ -1,120 +1,55 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
+let arvores = 0;
+
+function plantar(){
+
+arvores++;
+
+document.getElementById("contador").innerHTML =
+"🌳 Árvores Plantadas: " + arvores;
+
 }
 
-body{
-    background:#f4fff4;
-    color:#333;
-    line-height:1.6;
+const desafios = [
+
+"Leve uma garrafa reutilizável hoje.",
+"Ande de bicicleta ou caminhe.",
+"Desligue as luzes ao sair.",
+"Separe o lixo reciclável.",
+"Evite sacolas plásticas."
+
+];
+
+function novoDesafio(){
+
+const numero = Math.floor(Math.random()*desafios.length);
+
+document.getElementById("desafio").innerHTML =
+desafios[numero];
+
 }
 
-header{
-    background:linear-gradient(135deg,#2e8b57,#4caf50);
-    color:white;
-    text-align:center;
-    padding:40px 20px;
+const dicas = [
+
+"Economize água fechando a torneira.",
+"Prefira produtos locais.",
+"Use lâmpadas LED.",
+"Compre apenas o necessário.",
+"Recicle papel, vidro e plástico.",
+"Plante árvores sempre que possível."
+
+];
+
+function novaDica(){
+
+const numero = Math.floor(Math.random()*dicas.length);
+
+document.getElementById("dica").innerHTML =
+dicas[numero];
+
 }
 
-header h1{
-    font-size:3rem;
-}
+document.getElementById("modo").onclick=function(){
 
-nav{
-    background:#1b5e20;
-    text-align:center;
-    padding:15px;
-}
+document.body.classList.toggle("dark");
 
-nav a{
-    color:white;
-    text-decoration:none;
-    margin:0 15px;
-    font-weight:bold;
-}
-
-nav a:hover{
-    color:#ffd54f;
-}
-
-section{
-    padding:40px 10%;
-}
-
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
-
-.card{
-    background:white;
-    padding:20px;
-    border-radius:15px;
-    box-shadow:0 4px 10px rgba(0,0,0,0.1);
-    transition:0.3s;
-}
-
-.card:hover{
-    transform:translateY(-8px);
-}
-
-.interativo{
-    background:#e8f5e9;
-    text-align:center;
-    border-radius:20px;
-    padding:30px;
-}
-
-button{
-    background:#4caf50;
-    color:white;
-    border:none;
-    padding:12px 20px;
-    border-radius:10px;
-    cursor:pointer;
-    font-size:1rem;
-}
-
-button:hover{
-    background:#2e7d32;
-}
-
-#dica{
-    margin-top:20px;
-    font-size:1.2rem;
-    font-weight:bold;
-}
-
-footer{
-    background:#1b5e20;
-    color:white;
-    text-align:center;
-    padding:20px;
-}
-
-.acessibilidade{
-    position:fixed;
-    top:10px;
-    right:10px;
-}
-
-.alto-contraste{
-    background:black;
-    color:white;
-}
-
-.alto-contraste nav{
-    background:black;
-}
-
-.alto-contraste footer{
-    background:black;
-}
-
-.alto-contraste .card{
-    background:#222;
-    color:white;
 }

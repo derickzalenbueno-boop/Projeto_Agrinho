@@ -1,96 +1,88 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EcoFuture</title>
 
-<link rel="stylesheet" href="style.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoFuture 🌱</title>
+
+    <meta name="description" content="EcoFuture incentiva hábitos sustentáveis com desafios, dicas e ações simples para o dia a dia.">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
+<header class="header">
+    <h1>EcoFuture <span>🌱</span></h1>
 
-<h1>🌱 EcoFuture</h1>
+    <nav aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#desafios">Desafios</a>
+        <a href="#dicas">Dicas</a>
+        <a href="#sobre">Sobre</a>
+    </nav>
 
-<nav>
-<a href="#sobre">Sobre</a>
-<a href="#desafios">Desafios</a>
-<a href="#dicas">Dicas</a>
-</nav>
-
-<button id="modo">🌙 Modo Escuro</button>
-
+    <button id="modo" type="button">🌙 Modo Escuro</button>
 </header>
 
-<section class="hero">
+<main>
 
-<h2>Pequenas ações. Grandes mudanças.</h2>
+    <section id="inicio" class="hero">
+        <h2>Pequenas ações, grande impacto 🌍</h2>
 
-<p>
-A sustentabilidade começa com escolhas simples.
-Cada atitude ajuda o planeta.
-</p>
+        <p>
+            Descubra desafios e dicas sustentáveis para transformar seus hábitos e ajudar o planeta.
+        </p>
 
-<button onclick="plantar()">🌳 Plantar uma Árvore Virtual</button>
+        <button type="button" onclick="plantar()">🌳 Plantar árvore</button>
 
-<h3 id="contador">Árvores Plantadas: 0</h3>
+        <p id="contador">🌳 Árvores Plantadas: 0</p>
+    </section>
 
-</section>
+    <section class="cards">
 
-<section id="sobre">
+        <article class="card" id="desafios">
+            <h2>🎯 Desafio do dia</h2>
 
-<h2>♻️ Sustentabilidade</h2>
+            <p id="desafio">Clique para receber um desafio sustentável.</p>
 
-<div class="cards">
+            <button type="button" onclick="novoDesafio()">
+                Gerar desafio
+            </button>
+        </article>
 
-<div class="card">
-<h3>💧 Água</h3>
-<p>Economize água fechando a torneira durante a escovação.</p>
-</div>
+        <article class="card" id="dicas">
+            <h2>💡 Dica sustentável</h2>
 
-<div class="card">
-<h3>⚡ Energia</h3>
-<p>Desligue aparelhos quando não estiver usando.</p>
-</div>
+            <p id="dica">Clique para receber uma dica.</p>
 
-<div class="card">
-<h3>🌎 Natureza</h3>
-<p>Recicle e reduza o consumo de plástico.</p>
-</div>
+            <button type="button" onclick="novaDica()">
+                Gerar dica
+            </button>
+        </article>
 
-</div>
+    </section>
 
-</section>
+    <section id="sobre" class="sobre">
+        <h2>Sobre o EcoFuture</h2>
 
-<section id="desafios">
+        <p>
+            O EcoFuture é um projeto educativo que incentiva atitudes sustentáveis no dia a dia,
+            promovendo consciência ambiental através de pequenas ações.
+        </p>
+    </section>
 
-<h2>🎯 Desafio do Dia</h2>
+</main>
 
-<p id="desafio"></p>
-
-<button onclick="novoDesafio()">Novo Desafio</button>
-
-</section>
-
-<section id="dicas">
-
-<h2>🌿 Dica Sustentável</h2>
-
-<button onclick="novaDica()">Mostrar Dica</button>
-
-<p id="dica"></p>
-
-</section>
-
-<footer>
-
-<p>EcoFuture © 2026</p>
-
+<footer class="footer">
+    <p>© 2026 EcoFuture — Feito com 💚 para o futuro do planeta</p>
 </footer>
 
 <script src="script.js"></script>
 
 </body>
 </html>
+```

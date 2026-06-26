@@ -1,55 +1,58 @@
+```javascript
+// Contador de árvores
 let arvores = 0;
 
-function plantar(){
-
-arvores++;
-
-document.getElementById("contador").innerHTML =
-"🌳 Árvores Plantadas: " + arvores;
-
+function plantar() {
+    arvores++;
+    document.getElementById("contador").textContent =
+        `🌳 Árvores Plantadas: ${arvores}`;
 }
 
+// Listas
 const desafios = [
-
-"Leve uma garrafa reutilizável hoje.",
-"Ande de bicicleta ou caminhe.",
-"Desligue as luzes ao sair.",
-"Separe o lixo reciclável.",
-"Evite sacolas plásticas."
-
+    "Leve uma garrafa reutilizável hoje.",
+    "Ande de bicicleta ou caminhe.",
+    "Desligue as luzes ao sair.",
+    "Separe o lixo reciclável.",
+    "Evite sacolas plásticas."
 ];
-
-function novoDesafio(){
-
-const numero = Math.floor(Math.random()*desafios.length);
-
-document.getElementById("desafio").innerHTML =
-desafios[numero];
-
-}
 
 const dicas = [
-
-"Economize água fechando a torneira.",
-"Prefira produtos locais.",
-"Use lâmpadas LED.",
-"Compre apenas o necessário.",
-"Recicle papel, vidro e plástico.",
-"Plante árvores sempre que possível."
-
+    "Economize água fechando a torneira.",
+    "Prefira produtos locais.",
+    "Use lâmpadas LED.",
+    "Compre apenas o necessário.",
+    "Recicle papel, vidro e plástico.",
+    "Plante árvores sempre que possível."
 ];
 
-function novaDica(){
-
-const numero = Math.floor(Math.random()*dicas.length);
-
-document.getElementById("dica").innerHTML =
-dicas[numero];
-
+// Função para sortear um item
+function sortear(lista, id) {
+    const numero = Math.floor(Math.random() * lista.length);
+    document.getElementById(id).textContent = lista[numero];
 }
 
-document.getElementById("modo").onclick=function(){
-
-document.body.classList.toggle("dark");
-
+// Botões
+function novoDesafio() {
+    sortear(desafios, "desafio");
 }
+
+function novaDica() {
+    sortear(dicas, "dica");
+}
+
+// Modo escuro
+document.addEventListener("DOMContentLoaded", () => {
+    const botaoModo = document.getElementById("modo");
+
+    if (botaoModo) {
+        botaoModo.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+
+            botaoModo.textContent = document.body.classList.contains("dark")
+                ? "☀️ Modo Claro"
+                : "🌙 Modo Escuro";
+        });
+    }
+});
+```

@@ -1,304 +1,152 @@
-````css
-/* Reset */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
-}
+const jogador = document.getElementById("jogador");
+const jogo = document.getElementById("jogo");
+const pontosTexto = document.getElementById("pontos");
+const tempoTexto = document.getElementById("tempo");
+const botao = document.getElementById("iniciar");
+const mensagem = document.getElementById("mensagem");
 
-body{
-    background:#f4fdf4;
-    color:#333;
-    line-height:1.6;
-    transition:0.4s;
-}
-```javascript
-// Contador de árvores
-let arvores = 0;
+let pontos = 0;
+let tempo = 30;
+let jogando = false;
+let lixoAtual = null;
+let intervaloTempo;
+let intervaloLixo;
 
-function plantar() {
-    arvores++;
-    document.getElementById("contador").textContent =
-        `🌳 Árvores Plantadas: ${arvores}`;
-}
+let jogadorX = 50;
+let jogadorY = 50;
 
-// Listas
-const desafios = [
-    "Leve uma garrafa reutilizável hoje.",
-    "Ande de bicicleta ou caminhe.",
-    "Desligue as luzes ao sair.",
-    "Separe o lixo reciclável.",
-    "Evite sacolas plásticas."
-];
+document.addEventListener("keydown", (evento) => {
+    if (!jogando) return;
 
-const dicas = [
-    "Economize água fechando a torneira.",
-    "Prefira produtos locais.",
-    "Use lâmpadas LED.",
-    "Compre apenas o necessário.",
-    "Recicle papel, vidro e plástico.",
-    "Plante árvores sempre que possível."
-];
+    const velocidade = 4;
 
-// Função para sortear um item
-function sortear(lista, id) {
-    const numero = Math.floor(Math.random() * lista.length);
-    document.getElementById(id).textContent = lista[numero];
-}
-
-// Botões
-function novoDesafio() {
-    sortear(desafios, "desafio");
-}
-
-function novaDica() {
-    sortear(dicas, "dica");
-}
-
-// Modo escuro
-document.addEventListener("DOMContentLoaded", () => {
-    const botaoModo = document.getElementById("modo");
-
-    if (botaoModo) {
-        botaoModo.addEventListener("click", () => {
-            document.body.classList.toggle("dark");
-
-            botaoModo.textContent = document.body.classList.contains("dark")
-                ? "☀️ Modo Claro"
-                : "🌙 Modo Escuro";
-        });
+    if (evento.key === "ArrowUp" || evento.key.toLowerCase() === "w") {
+        jogadorY -= velocidade;
     }
-});
-```
 
-/* Cabeçalho */
-header{
-    background:linear-gradient(135deg,#2e7d32,#4CAF50);
-    color:white;
-    padding:20px 40px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    position:sticky;
-    top:0;
-    z-index:1000;
-    box-shadow:0 3px 10px rgba(0,0,0,.2);
-}
-
-nav{
-    display:flex;
-    gap:20px;
-}
-
-nav a{
-    color:white;
-    text-decoration:none;
-    font-weight:bold;
-    transition:.3s;
-}
-
-nav a:hover{
-    color:#c8f7c5;
-}
-
-/* Hero */
-.hero{
-    text-align:center;
-    padding:70px 20px;
-    background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
-    url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e") center/cover;
-    color:white;
-}
-
-.hero h1{
-    font-size:3rem;
-    margin-bottom:15px;
-}
-
-.hero p{
-    font-size:1.2rem;
-    margin-bottom:20px;
-}
-
-/* Botões */
-button{
-    padding:12px 22px;
-    border:none;
-    border-radius:10px;
-    background:#4CAF50;```javascript
-// Contador de árvores
-let arvores = 0;
-
-function plantar() {
-    arvores++;
-    document.getElementById("contador").textContent =
-        `🌳 Árvores Plantadas: ${arvores}`;
-}
-
-// Listas
-const desafios = [
-    "Leve uma garrafa reutilizável hoje.",
-    "Ande de bicicleta ou caminhe.",
-    "Desligue as luzes ao sair.",
-    "Separe o lixo reciclável.",
-    "Evite sacolas plásticas."
-];
-
-const dicas = [
-    "Economize água fechando a torneira.",
-    "Prefira produtos locais.",
-    "Use lâmpadas LED.",
-    "Compre apenas o necessário.",
-    "Recicle papel, vidro e plástico.",
-    "Plante árvores sempre que possível."
-];
-
-// Função para sortear um item
-function sortear(lista, id) {
-    const numero = Math.floor(Math.random() * lista.length);
-    document.getElementById(id).textContent = lista[numero];
-}
-
-// Botões
-function novoDesafio() {
-    sortear(desafios, "desafio");
-}
-
-function novaDica() {
-    sortear(dicas, "dica");
-}
-
-// Modo escuro
-document.addEventListener("DOMContentLoaded", () => {
-    const botaoModo = document.getElementById("modo");
-
-    if (botaoModo) {
-        botaoModo.addEventListener("click", () => {
-            document.body.classList.toggle("dark");
-
-            botaoModo.textContent = document.body.classList.contains("dark")
-                ? "☀️ Modo Claro"
-                : "🌙 Modo Escuro";
-        });
+    if (evento.key === "ArrowDown" || evento.key.toLowerCase() === "s") {
+        jogadorY += velocidade;
     }
+
+    if (evento.key === "ArrowLeft" || evento.key.toLowerCase() === "a") {
+        jogadorX -= velocidade;
+    }
+
+    if (evento.key === "ArrowRight" || evento.key.toLowerCase() === "d") {
+        jogadorX += velocidade;
+    }
+
+    jogadorX = Math.max(0, Math.min(94, jogadorX));
+    jogadorY = Math.max(0, Math.min(88, jogadorY));
+
+    jogador.style.left = jogadorX + "%";
+    jogador.style.top = jogadorY + "%";
+
+    verificarColisao();
 });
-```
 
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-    transition:.3s;
+function criarLixo() {
+    if (lixoAtual) {
+        lixoAtual.remove();
+    }
+
+    const lixo = document.createElement("div");
+    lixo.classList.add("lixo");
+
+    const tipos = ["🗑️", "🥤", "🍌", "📄", "🥫", "🍾"];
+    lixo.textContent = tipos[Math.floor(Math.random() * tipos.length)];
+
+    lixo.style.left = Math.random() * 90 + "%";
+    lixo.style.top = Math.random() * 80 + "%";
+
+    jogo.appendChild(lixo);
+    lixoAtual = lixo;
 }
 
-button:hover{
-    background:#2e7d32;
-    transform:translateY(-3px);
-    box-shadow:0 6px 15px rgba(0,0,0,.2);
+function verificarColisao() {
+    if (!lixoAtual) return;
+
+    const jogadorRect = jogador.getBoundingClientRect();
+    const lixoRect = lixoAtual.getBoundingClientRect();
+
+    const colidiu =
+        jogadorRect.left < lixoRect.right &&
+        jogadorRect.right > lixoRect.left &&
+        jogadorRect.top < lixoRect.bottom &&
+        jogadorRect.bottom > lixoRect.top;
+
+    if (colidiu) {
+        pontos++;
+        pontosTexto.textContent = pontos;
+
+        lixoAtual.remove();
+        lixoAtual = null;
+
+        criarLixo();
+    }
 }
 
-/* Cards */
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-    padding:40px;
+function iniciarJogo() {
+    pontos = 0;
+    tempo = 30;
+    jogadorX = 50;
+    jogadorY = 50;
+
+    pontosTexto.textContent = pontos;
+    tempoTexto.textContent = tempo;
+
+    jogador.style.left = jogadorX + "%";
+    jogador.style.top = jogadorY + "%";
+
+    mensagem.textContent = "";
+    botao.textContent = "Jogando...";
+
+    jogando = true;
+
+    criarLixo();
+
+    clearInterval(intervaloTempo);
+    clearInterval(intervaloLixo);
+
+    intervaloTempo = setInterval(() => {
+        tempo--;
+        tempoTexto.textContent = tempo;
+
+        if (tempo <= 0) {
+            terminarJogo();
+        }
+    }, 1000);
+
+    intervaloLixo = setInterval(() => {
+        if (jogando) {
+            criarLixo();
+        }
+    }, 5000);
 }
 
-.card{
-    background:white;
-    border-radius:15px;
-    padding:25px;
-    text-align:center;
-    box-shadow:0 8px 20px rgba(0,0,0,.1);
-    transition:.3s;
+function terminarJogo() {
+    jogando = false;
+
+    clearInterval(intervaloTempo);
+    clearInterval(intervaloLixo);
+
+    if (lixoAtual) {
+        lixoAtual.remove();
+        lixoAtual = null;
+    }
+
+    botao.textContent = "Jogar Novamente";
+
+    mensagem.innerHTML =
+        `🌎 Fim de jogo! Você recolheu <strong>${pontos}</strong> lixos!`;
+
+    if (pontos >= 15) {
+        mensagem.innerHTML += "<br>🏆 Você é um verdadeiro herói do planeta!";
+    } else if (pontos >= 8) {
+        mensagem.innerHTML += "<br>👏 Muito bem! Continue cuidando do planeta!";
+    } else {
+        mensagem.innerHTML += "<br>🌱 Vamos tentar recolher mais lixo na próxima!";
+    }
 }
 
-.card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 12px 25px rgba(0,0,0,.2);
-}
-
-.card h2{
-    color:#2e7d32;
-    margin-bottom:15px;
-}
-
-/* Seções */
-section{
-    padding:50px 20px;
-    text-align:center;
-}
-
-section h2{
-    color:#2e7d32;
-    margin-bottom:15px;
-}
-
-/* Rodapé */
-footer{
-    background:#2e7d32;
-    color:white;
-    text-align:center;
-    padding:20px;
-    margin-top:40px;
-}
-
-/* Modo Escuro */
-.dark{
-    background:#121212;
-    color:#eee;
-}
-
-.dark header{
-    background:#1b5e20;
-}
-
-.dark .card{
-    background:#1f1f1f;
-    color:white;
-}
-
-.dark button{
-    background:#66bb6a;
-}
-
-.dark button:hover{
-    background:#43a047;
-}
-
-.dark footer{
-    background:#1b5e20;
-}
-
-/* Responsividade */
-@media(max-width:768px){
-
-header{
-    flex-direction:column;
-    gap:15px;
-}
-
-nav{
-    flex-wrap:wrap;
-    justify-content:center;
-}
-
-.hero h1{
-    font-size:2.2rem;
-}
-
-.cards{
-    grid-template-columns:1fr;
-    padding:20px;
-}
-
-}
-
-/* Acessibilidade */
-button:focus,
-a:focus{
-    outline:3px solid yellow;
-    outline-offset:3px;
-}
-````
+botao.addEventListener("click", iniciarJogo);
